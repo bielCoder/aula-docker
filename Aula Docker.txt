@@ -1,0 +1,30 @@
+Aula Docker
+
+docker run => exec command
+docker ps => lista os containers que estão em execução
+docker ps -a | docker container ls  -a => lista todos os containers inclusive parados
+docker rm #ID => remover o container
+docker images | docker image ls => lista   todas as imagens
+docker rmi imagem:tag => deletar uma imagem específica da máquina
+docker run -i -t imagem => utilizar aquela imagem daquele container com interface de interação
+docker run --name my-name -it image => executa uma instancia , renomeia o container, entra em modo interativo com terminal daquela imagem.
+docker run -di ubuntu => executa a instancia em background e entra em modo interativo
+docker exec -it 2d34146 bash
+docker exec <ID container> command => executa o container injetando um comando
+docker stop <ID container> => para a execução de um container
+docker start <ID container> => inicar a execução de um container que já foi parado.
+docker start -ai <ID container | NAME container>  => O Docker inicia o mesmo container e reanexa no terminal, como se estivesse continuando de onde parou (se for possível).
+docker pull nginx => gera um servidor web de alta perfomance(Muito utilizado para web) (NGINX é como um porteiro e acelerador da web.
+Ele recebe requisições, distribui, otimiza e entrega conteúdos com eficiência.)
+docker inspect => consegue inspecionar um elemento trazendo o conteudo do mesmo(Ex, consigo ver a estrutura do nginx)
+docker rm <nome-ou-id-do-container> => Remover Container
+docker container prune  =>   apaga todos os container que não estão em uso
+docker stop -t time <ID container> => para um container em um tempo determinado
+docker rm -f <ID container> = remove forçadamente um container
+docker rmi $(docker images -q) => como se criasse um loop, apagando assim todos as imagens (Não consigo remover uma imagem vinculada a um container, assim tenho que apagar o container e depois a imagem)
+docker run -d -p 80:80 -e AUTHOR="Gabriel" dockersamples/static-site
+docker run -it --name meu-ubuntu-novo cb5bdbd => criando imagem , apartir de outra imagem
+DOCKER_BUILDKIT=0 docker build -t minha-app-python:v1 .  => faz build da imagem criada no dockerFile
+sudo docker build --no-cache -t minha-app-python:v1 .
+sudo docker run -it -p 8080:8080 minha-app-python:v1
+DOCKER_BUILDKIT=0 docker build -t minha-app-python:v5 .
